@@ -1,0 +1,81 @@
+let pessoas = [];
+
+function adicionar() {
+
+    let nome = document.getElementById("nome").value;
+    let idade = Number(document.getElementById("idade").value);
+
+    if (nome === "" || idade <= 0) {
+        alert("Preencha os campos corretamente!");
+        return;
+    }
+
+    pessoas.push({
+        nome: nome,
+        idade: idade
+    });
+
+    let item = document.createElement("li");
+    item.innerHTML = nome + " - " + idade + " anos";
+
+    document.getElementById("lista").appendChild(item);
+
+    document.getElementById("nome").value = "";
+    document.getElementById("idade").value = "";
+}
+
+function analisar() {
+
+    if (pessoas.length === 0) {
+        alert("Nenhum eleitor cadastrado!");
+        return;
+    }
+
+    let candidato1 = 0;
+    let candidato2 = 0;
+    let branco = 0;
+    let nulo = 0;
+
+    let i = 0;
+
+    while (i < pessoas.length) {
+
+        let voto = Number(prompt(
+            pessoas[i].nome +
+            "\n1 - Candidato A" +
+            "\n2 - Candidato B" +
+            "\n3 - Branco" +
+            "\n4 - Nulo"
+        ));
+
+        switch (voto) {
+
+            case 1:
+                candidato1++;
+                break;
+
+            case 2:
+                candidato2++;
+                break;
+
+            case 3:
+                branco++;
+                break;
+
+            case 4:
+                nulo++;
+                break;
+
+            default:
+                alert("Voto inválido!");
+        }
+
+        i++;
+    }
+
+    document.getElementById("resultado").innerHTML =
+        "Candidato A: " + candidato1 + "<br>" +
+        "Candidato B: " + candidato2 + "<br>" +
+        "Brancos: " + branco + "<br>" +
+        "Nulos: " + nulo;
+}

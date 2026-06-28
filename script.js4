@@ -1,0 +1,38 @@
+let pessoas = [];
+
+function adicionar() {
+
+    let nome = document.getElementById("nome").value;
+
+    if (nome === "") {
+        alert("Digite um nome!");
+        return;
+    }
+
+    pessoas.push(nome);
+
+    let item = document.createElement("li");
+    item.innerHTML = nome;
+
+    document.getElementById("lista").appendChild(item);
+
+    document.getElementById("nome").value = "";
+}
+
+function analisar() {
+
+    if (pessoas.length === 0) {
+        alert("Nenhum nome cadastrado!");
+        return;
+    }
+
+    pessoas.sort();
+
+    let resultado = "";
+
+    for (let i = 0; i < pessoas.length; i++) {
+        resultado += pessoas[i] + "<br>";
+    }
+
+    document.getElementById("resultado").innerHTML = resultado;
+}

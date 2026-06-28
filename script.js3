@@ -1,0 +1,54 @@
+let numeros = [];
+
+function adicionar() {
+
+    let numero1 = Number(document.getElementById("numero1").value);
+    let numero2 = Number(document.getElementById("numero2").value);
+
+    if (isNaN(numero1) || isNaN(numero2)) {
+        alert("Preencha os campos corretamente!");
+        return;
+    }
+
+    numeros.push({
+        numero1: numero1,
+        numero2: numero2
+    });
+
+    let item = document.createElement("li");
+    item.innerHTML = numero1 + " e " + numero2;
+
+    document.getElementById("lista").appendChild(item);
+
+    document.getElementById("numero1").value = "";
+    document.getElementById("numero2").value = "";
+}
+
+function analisar() {
+
+    if (numeros.length === 0) {
+        alert("Nenhum cálculo cadastrado!");
+        return;
+    }
+
+    let resultado = "";
+
+    for (let i = 0; i < numeros.length; i++) {
+
+        let n1 = numeros[i].numero1;
+        let n2 = numeros[i].numero2;
+
+        resultado += "<strong>Cálculo " + (i + 1) + "</strong><br>";
+        resultado += "Soma: " + (n1 + n2) + "<br>";
+        resultado += "Subtração: " + (n1 - n2) + "<br>";
+        resultado += "Multiplicação: " + (n1 * n2) + "<br>";
+
+        if (n2 != 0) {
+            resultado += "Divisão: " + (n1 / n2) + "<br><br>";
+        } else {
+            resultado += "Divisão: Não é possível dividir por zero.<br><br>";
+        }
+    }
+
+    document.getElementById("resultado").innerHTML = resultado;
+}

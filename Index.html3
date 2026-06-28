@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora</title>
+</head>
+<body>
+
+    <h1>Calculadora</h1>
+
+    <input type="number" id="numero1" placeholder="Primeiro número">
+    <input type="number" id="numero2" placeholder="Segundo número">
+
+    <button onclick="adicionar()">Adicionar</button>
+    <button onclick="analisar()">Calcular</button>
+
+    <h2>Números Informados</h2>
+
+    <ul id="lista"></ul>
+
+    <h2>Resultado</h2>
+
+    <div id="resultado"></div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
